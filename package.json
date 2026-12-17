@@ -1,0 +1,23 @@
+{
+  "name": "uk-pet-deals",
+  "version": "1.0.0",
+  "description": "UK Senior Pet Care & Functional Supplement Price Deal Monitor (V1)",
+  "type": "module",
+  "scripts": {
+    "seed": "tsx src/seed.ts",
+    "start": "tsx src/index.ts",
+    "dry-run": "tsx src/index.ts --dry-run",
+    "export-site": "tsx src/export-site.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "dotenv": "^18.0.10"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2"
+  }
+}
