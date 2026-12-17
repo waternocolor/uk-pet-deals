@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UK Senior Pet Deals | True Unit-Price Tracker for Senior Dog &amp; Cat Care</title>
+  <meta name="description" content="Independent UK unit-price comparison tracker for senior dog and cat joint care, dental care, digestive supplements, and veterinary diets." />
+  <style>
+    :root {
+      --bg: #f6f8f7;
+      --surface: #ffffff;
+      --text: #1c2826;
+      --muted: #5a6b68;
+      --border: #dfe6e4;
+      --brand: #1b6b5a;
+      --brand-soft: #e6f3f0;
+      --accent: #c84b31;
+      --accent-soft: #fdece8;
+      --vet-bg: #fff6e5;
+      --vet-text: #824d00;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    .compliance-bar {
+      background: #1f2f2c;
+      color: #eef5f3;
+      font-size: 0.82rem;
+      padding: 10px 16px;
+      text-align: center;
+    }
+    header {
+      padding: 22px 0 12px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.65rem;
+      color: #132220;
+      letter-spacing: -0.015em;
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+      max-width: 780px;
+    }
+    .meta-updated {
+      margin-top: 8px;
+      font-size: 0.81rem;
+      color: var(--muted);
+    }
+    .safety-notice {
+      margin: 14px 0 18px;
+      padding: 13px 15px;
+      background: var(--vet-bg);
+      border-left: 4px solid #d98a00;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      color: var(--vet-text);
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .chip.active, .chip:hover {
+      background: var(--brand);
+      color: #fff;
+      border-color: var(--brand);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 720px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 2px 8px rgba(19, 34, 32, 0.04);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .badge {
+      font-size: 0.74rem;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    .badge-live { background: var(--brand-soft); color: var(--brand); }
+    .badge-past { background: #eef1f0; color: var(--muted); }
+    .badge-cat { background: #edf2f7; color: #2d3748; }
+    .badge-species { background: #f3effb; color: #553c9a; }
+    .badge-vet { background: var(--vet-bg); color: var(--vet-text); }
+    .discount-pill {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 4px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+    .product-title {
+      margin: 4px 0 6px;
+      font-size: 1.08rem;
+      line-height: 1.35;
+    }
+    .product-meta {
+      margin: 0 0 12px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .price-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      background: #f9fbfa;
+      border: 1px solid #e7eeec;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .price-main, .unit-box {
+      display: flex;
+      flex-direction: column;
+    }
+    .unit-box {
+      border-left: 1px solid var(--border);
+      padding-left: 12px;
+    }
+    .price-label {
+      font-size: 0.74rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .price-now {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--brand);
+    }
+    .price-avg {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+    .price-save {
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-weight: 700;
+      margin-top: 2px;
+    }
+    .unit-now {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 2px;
+    }
+    .unit-avg {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .product-notes {
+      margin: 0 0 14px;
+      font-size: 0.86rem;
+      color: #364542;
+      flex-grow: 1;
+    }
+    .card-footer {
+      margin-top: auto;
+    }
+    .cta-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: var(--brand);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 10px 14px;
+      border-radius: 9px;
+      transition: opacity 0.15s ease;
+    }
+    .cta-btn:hover { opacity: 0.92; }
+    .card-disclosure {
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 0.73rem;
+      color: var(--muted);
+    }
+    .info-section {
+      margin-top: 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .info-section h2 {
+      margin: 0 0 10px;
+      font-size: 1.1rem;
+      color: #132220;
+    }
+    .info-section p {
+      margin: 0 0 10px;
+      font-size: 0.86rem;
+      color: #364542;
+    }
+    .info-section p:last-child {
+      margin-bottom: 0;
+    }
+    footer {
+      margin: 24px 0 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.79rem;
+      color: var(--muted);
+    }
+    footer p {
+      margin: 0 0 8px;
+    }
+    .empty-state {
+      padding: 36px;
+      text-align: center;
+      background: var(--surface);
+      border-radius: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="compliance-bar">
+    #ad | Contains affiliate links. Prices and stock are subject to change on the retailer&#39;s site.
+  </div>
+
+  <div class="container">
+    <header>
+      <h1>🐾 UK Senior Pet Deals</h1>
+      <p class="subtitle">True unit-price tracker (&pound;/tablet, &pound;/kg, &pound;/g, &pound;/ml) for senior dog and cat supplements &amp; specialist diets across established UK pet retailers. Only genuine drops &ge;15% below the 30-day average are listed.</p>
+      <div class="meta-updated">Last updated: 2026-12-17 15:21 UTC &middot; Verified 30-day deals listed: 8</div>
+    </header>
+
+    <div class="safety-notice">
+      <strong>Veterinary Care Notice:</strong> Supplements provide everyday nutritional support and are not a substitute for veterinary treatment. Products labelled <em>Clinical Diet &mdash; RCVS Vet Advice Required</em> are specialist veterinary diets and must only be purchased and fed under the recommendation and ongoing supervision of an <strong>RCVS-registered vet</strong>.
+    </div>
+
+    <nav class="filters" aria-label="Filter deals by category">
+      <button class="chip active" type="button" data-filter-cat="all">All Deals (8)</button>
+          <button class="chip" type="button" data-filter-cat="Joint Care">Joint Care (3)</button>
+          <button class="chip" type="button" data-filter-cat="Dental Care">Dental Care (1)</button>
+          <button class="chip" type="button" data-filter-cat="Digestive Health">Digestive Health (2)</button>
+          <button class="chip" type="button" data-filter-cat="Prescription &amp; Vet Diets">Prescription &amp; Vet Diets (2)</button>
+    </nav>
+
+    <main class="grid" id="deal-grid">
+      
+        <article class="card" data-cat="Dental Care" data-species="both">
+          <div class="card-top">
+            <div class="badges">
+              <span class="badge badge-live">● Live Deal</span>
+              <span class="badge badge-cat">Dental Care</span>
+              <span class="badge badge-species">Senior Dogs &amp; Cats</span>
+              
+            </div>
+            <div class="discount-pill">-25.0%</div>
+          </div>
+
+          <h2 class="product-title">ProDen PlaqueOff Dental Care Powder for Dogs &amp; Cats</h2>
+          <p class="product-meta">Brand: <strong>Swedencare</strong> &middot; Retailer: <strong>Zooplus UK</strong> &middot; Pack: <strong>180 g</strong></p>
+
+          <div class="price-box">
+            <div class="price-main">
+              <span class="price-label">Deal Price</span>
+              <div class="price-row">
+                <span class="price-now">&pound;22.35</span>
+                <span class="price-avg">30-day avg &pound;29.80</span>
+              </div>
+              <span class="price-save">Save &pound;7.45</span>
+            </div>
+            <div class="unit-box">
+              <span class="price-label">Unit Price Comparison</span>
+              <span class="unit-now">£0.124 / g</span>
+              <span class="unit-avg">30-day avg: £0.166 / g</span>
+            </div>
+          </div>
+
+          <p class="product-notes">Value 180g tub of natural North Atlantic seaweed powder for daily oral hygiene maintenance (consult your vet first if your pet has a thyroid condition).</p>
+
+          <div class="card-footer">
+            <a class="cta-btn" href="https://www.awin1.com/cread.php?awinmid=2642&amp;awinaffid=000000&amp;ued=https%3A%2F%2Fwww.zooplus.co.uk%2Fplaqueoff-180g" target="_blank" rel="sponsored noopener noreferrer">
+              View Deal at Zooplus UK (#ad) &rarr;
+            </a>
+            <div class="card-disclosure">
+              <span>Checked: 2026-12-17</span>
+              <span>#ad | Contains affiliate links. Prices and stock are subject to change on the retailer&#39;s site.</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="Joint Care" data-species="dog">
+          <div class="card-top">
+            <div class="badges">
+              <span class="badge badge-live">● Live Deal</span>
+              <span class="badge badge-cat">Joint Care</span>
+              <span class="badge badge-species">Senior Dogs</span>
+              
+            </div>
+            <div class="discount-pill">-24.0%</div>
+          </div>
+
+          <h2 class="product-title">YuMOVE Joint Care Senior Dog Supplement</h2>
+          <p class="product-meta">Brand: <strong>YuMOVE</strong> &middot; Retailer: <strong>Zooplus UK</strong> &middot; Pack: <strong>120 tablets</strong></p>
+
+          <div class="price-box">
+            <div class="price-main">
+              <span class="price-label">Deal Price</span>
+              <div class="price-row">
+                <span class="price-now">&pound;24.70</span>
+                <span class="price-avg">30-day avg &pound;32.50</span>
+              </div>
+              <span class="price-save">Save &pound;7.80</span>
+            </div>
+            <div class="unit-box">
+              <span class="price-label">Unit Price Comparison</span>
+              <span class="unit-now">£0.206 / tablet</span>
+              <span class="unit-avg">30-day avg: £0.271 / tablet</span>
+            </div>
+          </div>
+
+          <p class="product-notes">Formulated with ActivEase Green Lipped Mussel, glucosamine, and hyaluronic acid to support daily mobility in older dogs.</p>
+
+          <div class="card-footer">
+            <a class="cta-btn" href="https://www.awin1.com/cread.php?awinmid=2642&amp;awinaffid=000000&amp;ued=https%3A%2F%2Fwww.zooplus.co.uk%2Fyumove-senior-120" target="_blank" rel="sponsored noopener noreferrer">
+              View Deal at Zooplus UK (#ad) &rarr;
+            </a>
+            <div class="card-disclosure">
+              <span>Checked: 2026-12-17</span>
+              <span>#ad | Contains affiliate links. Prices and stock are subject to change on the retailer&#39;s site.</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="Digestive Health" data-species="dog">
+          <div class="card-top">
+            <div class="badges">
+              <span class="badge badge-live">● Live Deal</span>
+              <span class="badge badge-cat">Digestive Health</span>
+              <span class="badge badge-species">Senior Dogs</span>
+              
+            </div>
+            <div class="discount-pill">-22.0%</div>
+          </div>
+
+          <h2 class="product-title">Purina Pro Plan Veterinary Diets FortiFlora Canine Probiotic</h2>
+          <p class="product-meta">Brand: <strong>Purina Pro Plan</strong> &middot; Retailer: <strong>Zooplus UK</strong> &middot; Pack: <strong>30 sachets</strong></p>
+
+          <div class="price-box">
+            <div class="price-main">
+              <span class="price-label">Deal Price</span>
+              <div class="price-row">
+                <span class="price-now">&pound;19.89</span>
+                <span class="price-avg">30-day avg &pound;25.50</span>
+              </div>
+              <span class="price-save">Save &pound;5.61</span>
+            </div>
+            <div class="unit-box">
+              <span class="price-label">Unit Price Comparison</span>
+              <span class="unit-now">£0.663 / sachet</span>
+              <span class="unit-avg">30-day avg: £0.850 / sachet</span>
+            </div>
+          </div>
+
+          <p class="product-notes">Pre-measured single-serve SF68 probiotic sachets to help maintain gut flora balance and stool quality in senior dogs.</p>
+
+          <div class="card-footer">
+            <a class="cta-btn" href="https://www.awin1.com/cread.php?awinmid=2642&amp;awinaffid=000000&amp;ued=https%3A%2F%2Fwww.zooplus.co.uk%2Ffortiflora-dog-30" target="_blank" rel="sponsored noopener noreferrer">
+              View Deal at Zooplus UK (#ad) &rarr;
+            </a>
+            <div class="card-disclosure">
+              <span>Checked: 2026-12-17</span>
+              <span>#ad | Contains affiliate links. Prices and stock are subject to change on the retailer&#39;s site.</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="Prescription &amp; Vet Diets" data-species="cat">
+          <div class="card-top">
+            <div class="badges">
+              <span class="badge badge-live">● Live Deal</span>
+              <span class="badge badge-cat">Prescription &amp; Vet Diets</span>
+              <span class="badge badge-species">Senior Cats</span>
+              <span class="badge badge-vet">🩺 Clinical Diet &mdash; RCVS Vet Advice Required</span>
+            </div>
+            <div class="discount-pill">-21.8%</div>
+          </div>
+
+          <h2 class="product-title">Hill&#39;s Prescription Diet k/d Kidney Care Senior Cat Dry Food</h2>
+          <p class="product-meta">Brand: <strong>Hill&#39;s Prescription Diet</strong> &middot; Retailer: <strong>PetDrugsOnline</strong> &middot; Pack: <strong>3 kg</strong></p>
+
+          <div class="price-box">
+            <div class="price-main">
+              <span class="price-label">Deal Price</span>
+              <div class="price-row">
+                <span class="price-now">&pound;27.99</span>
+                <span class="price-avg">30-day avg &pound;35.80</span>
+              </div>
+              <span class="price-save">Save &pound;7.81</span>
+            </div>
+            <div class="unit-box">
+              <span class="price-label">Unit Price Comparison</span>
+              <span class="unit-now">£9.33 / kg</span>
+              <span class="unit-avg">30-day avg: £11.93 / kg</span>
+            </div>
+          </div>
+
+          <p class="product-notes">Veterinary renal dry cat diet with controlled phosphorus, low sodium, and ActivBiome+ Kidney Defense technology; intended solely for cats under veterinary care.</p>
+
+          <div class="card-footer">
+            <a class="cta-btn" href="https://www.awin1.com/cread.php?awinmid=6319&amp;awinaffid=000000&amp;ued=https%3A%2F%2Fwww.petdrugsonline.co.uk%2Fhills-kd-cat-3kg" target="_blank" rel="sponsored noopener noreferrer">
+              View Deal at PetDrugsOnline (#ad) &rarr;
+            </a>
+            <div class="card-disclosure">
+              <span>Checked: 2026-12-17</span>
+              <span>#ad | Contains affiliate links. Prices and stock are subject to change on the retailer&#39;s site.</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="Joint Care" data-species="dog">
+          <div class="card-top">
+            <div class="badges">
+              <span class="badge badge-live">● Live Deal</span>
+              <span class="badge badge-cat">Joint Care</span>
+              <span class="badge badge-species">Senior Dogs</span>
+              
+            </div>
+            <div class="discount-pill">-20.5%</div>
+          </div>
+
+          <h2 class="product-title">Seraquin Omega Joint Supplement for Senior Dogs</h2>
+          <p class="product-meta">Brand: <strong>Boehringer Ingelheim</strong> &middot; Retailer: <strong>VioVet</strong> &middot; Pack: <strong>60 tablets</strong></p>
+
+          <div class="price-box">
+            <div class="price-main">
+              <span class="price-label">Deal Price</span>
+              <div class="price-row">
+                <span class="price-now">&pound;20.99</span>
+                <span class="price-avg">30-day avg &pound;26.40</span>
+              </div>
+              <span class="price-save">Save &pound;5.41</span>
+            </div>
+            <div class="unit-box">
+              <span class="price-label">Unit Price Comparison</span>
+              <span class="unit-now">£0.350 / tablet</span>
+              <span class="unit-avg">30-day avg: £0.440 / tablet</span>
+            </div>
+          </div>
+
+          <p class="product-notes">Palatable chewable tablets combining glucosamine, chondroitin, curcuminoids, and Omega-3 fatty acids for ageing joints.</p>
+
+          <div class="card-footer">
+            <a class="cta-btn" href="https://www.awin1.com/cread.php?awinmid=3812&amp;awinaffid=000000&amp;ued=https%3A%2F%2Fwww.viovet.co.uk%2Fseraquin-omega-60" target="_blank" rel="sponsored noopener noreferrer">
+              View Deal at VioVet (#ad) &rarr;
+            </a>
+            <div class="card-disclosure">
+              <span>Checked: 2026-12-17</span>
+              <span>#ad | Contains affiliate links. Prices and stock are subject to change on the retailer&#39;s site.</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="Joint Care" data-species="dog">
+          <div class="card-top">
+            <div class="badges">
+              <span class="badge badge-live">● Live Deal</span>
+              <span class="badge badge-cat">Joint Care</span>
+              <span class="badge badge-species">Senior Dogs</span>
+              
+            </div>
+            <div class="discount-pill">-20.0%</div>
+          </div>
+
+          <h2 class="product-title">Synoquin EFA Joint Supplement Large Breed Senior Dog</h2>
+          <p class="product-meta">Brand: <strong>VetPlus</strong> &middot; Retailer: <strong>PetDrugsOnline</strong> &middot; Pack: <strong>120 tablets</strong></p>
+
+          <div class="price-box">
+            <div class="price-main">
+              <span class="price-label">Deal Price</span>
+              <div class="price-row">
+                <span class="price-now">&pound;43.60</span>
+                <span class="price-avg">30-day avg &pound;54.50</span>
+              </div>
+              <span class="price-save">Save &pound;10.90</span>
+            </div>
+            <div class="unit-box">
+              <span class="price-label">Unit Price Comparison</span>
+              <span class="unit-now">£0.363 / tablet</span>
+              <span class="unit-avg">30-day avg: £0.454 / tablet</span>
+            </div>
+          </div>
+
+          <p class="product-notes">Widely stocked UK veterinary joint formula containing Dexahan krill oil alongside purified chondroitin and glucosamine HCl.</p>
+
+          <div class="card-footer">
+            <a class="cta-btn" href="https://www.awin1.com/cread.php?awinmid=6319&amp;awinaffid=000000&amp;ued=https%3A%2F%2Fwww.petdrugsonline.co.uk%2Fsynoquin-efa-120" target="_blank" rel="sponsored noopener noreferrer">
+              View Deal at PetDrugsOnline (#ad) &rarr;
+            </a>
+            <div class="card-disclosure">
+              <span>Checked: 2026-12-17</span>
+              <span>#ad | Contains affiliate links. Prices and stock are subject to change on the retailer&#39;s site.</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="Digestive Health" data-species="dog">
+          <div class="card-top">
+            <div class="badges">
+              <span class="badge badge-live">● Live Deal</span>
+              <span class="badge badge-cat">Digestive Health</span>
+              <span class="badge badge-species">Senior Dogs</span>
+              
+            </div>
+            <div class="discount-pill">-19.0%</div>
+          </div>
+
+          <h2 class="product-title">Protexin Pro-Kolin Advanced Digestive Paste for Dogs</h2>
+          <p class="product-meta">Brand: <strong>Protexin Veterinary</strong> &middot; Retailer: <strong>VioVet</strong> &middot; Pack: <strong>30 ml</strong></p>
+
+          <div class="price-box">
+            <div class="price-main">
+              <span class="price-label">Deal Price</span>
+              <div class="price-row">
+                <span class="price-now">&pound;11.99</span>
+                <span class="price-avg">30-day avg &pound;14.80</span>
+              </div>
+              <span class="price-save">Save &pound;2.81</span>
+            </div>
+            <div class="unit-box">
+              <span class="price-label">Unit Price Comparison</span>
+              <span class="unit-now">£0.400 / ml</span>
+              <span class="unit-avg">30-day avg: £0.493 / ml</span>
+            </div>
+          </div>
+
+          <p class="product-notes">Calibrated 30ml syringe paste containing probiotics, prebiotics, kaolin, and montmorillonite clay for short-term digestive upsets.</p>
+
+          <div class="card-footer">
+            <a class="cta-btn" href="https://www.awin1.com/cread.php?awinmid=3812&amp;awinaffid=000000&amp;ued=https%3A%2F%2Fwww.viovet.co.uk%2Fpro-kolin-advanced-30ml" target="_blank" rel="sponsored noopener noreferrer">
+              View Deal at VioVet (#ad) &rarr;
+            </a>
+            <div class="card-disclosure">
+              <span>Checked: 2026-12-17</span>
+              <span>#ad | Contains affiliate links. Prices and stock are subject to change on the retailer&#39;s site.</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="Prescription &amp; Vet Diets" data-species="dog">
+          <div class="card-top">
+            <div class="badges">
+              <span class="badge badge-live">● Live Deal</span>
+              <span class="badge badge-cat">Prescription &amp; Vet Diets</span>
+              <span class="badge badge-species">Senior Dogs</span>
+              <span class="badge badge-vet">🩺 Clinical Diet &mdash; RCVS Vet Advice Required</span>
+            </div>
+            <div class="discount-pill">-18.2%</div>
+          </div>
+
+          <h2 class="product-title">Royal Canin Veterinary Health Nutrition Renal Dry Dog Food</h2>
+          <p class="product-meta">Brand: <strong>Royal Canin Veterinary</strong> &middot; Retailer: <strong>Zooplus UK</strong> &middot; Pack: <strong>7 kg</strong></p>
+
+          <div class="price-box">
+            <div class="price-main">
+              <span class="price-label">Deal Price</span>
+              <div class="price-row">
+                <span class="price-now">&pound;39.99</span>
+                <span class="price-avg">30-day avg &pound;48.90</span>
+              </div>
+              <span class="price-save">Save &pound;8.91</span>
+            </div>
+            <div class="unit-box">
+              <span class="price-label">Unit Price Comparison</span>
+              <span class="unit-now">£5.71 / kg</span>
+              <span class="unit-avg">30-day avg: £6.99 / kg</span>
+            </div>
+          </div>
+
+          <p class="product-notes">Clinical renal dry diet formulated with restricted phosphorus and adapted high-quality protein to support renal function in dogs under veterinary supervision.</p>
+
+          <div class="card-footer">
+            <a class="cta-btn" href="https://www.awin1.com/cread.php?awinmid=2642&amp;awinaffid=000000&amp;ued=https%3A%2F%2Fwww.zooplus.co.uk%2Frc-renal-dog-7kg" target="_blank" rel="sponsored noopener noreferrer">
+              View Deal at Zooplus UK (#ad) &rarr;
+            </a>
+            <div class="card-disclosure">
+              <span>Checked: 2026-12-17</span>
+              <span>#ad | Contains affiliate links. Prices and stock are subject to change on the retailer&#39;s site.</span>
+            </div>
+          </div>
+        </article>
+    </main>
+
+    <section class="info-section" aria-labelledby="about-heading">
+      <h2 id="about-heading">About UK Senior Pet Deals &amp; Affiliate Disclosure</h2>
+      <p><strong>How We Track Deals:</strong> Caring for an ageing dog or cat in the UK often involves ongoing expenditure on joint supplements, enzymatic dental care, probiotics, and specialist diets. Rather than listing promotional RRP claims, UK Senior Pet Deals calculates the <strong>true unit price</strong> (for example, cost per tablet, sachet, millilitre, or kilogram) against a rolling 30-day historical baseline, highlighting items only when both the pack price and unit cost drop by at least 15%.</p>
+      <p><strong>Commercial &amp; Affiliate Transparency (UK ASA / CAP Code):</strong> UK Senior Pet Deals is an independent price-tracking publication funded via affiliate partnerships (including Awin UK retail partners). Outbound retail links are clearly marked with <code>#ad</code> and carry <code>rel="sponsored"</code> attributes. If you choose to purchase through these links, we may earn a small commission at no additional cost to you. Commission rates never influence our 15% unit-price threshold or deal ranking.</p>
+    </section>
+
+    <footer>
+      <p><strong>Veterinary &amp; Pricing Disclaimer:</strong></p>
+      <p>1. <strong>Not Veterinary Advice:</strong> All product summaries on this website are provided strictly for informational price-comparison purposes and do not constitute veterinary diagnosis or medical advice. Always consult an <strong>RCVS-registered veterinary surgeon</strong> before changing your senior pet's diet or starting a new supplement, especially where renal, thyroid, cardiac, or joint conditions are present.</p>
+      <p>2. <strong>Price &amp; Stock Accuracy:</strong> All GBP (&pound;) prices and unit calculations are generated from periodic partner data snapshots. Retailers may amend prices, pack sizes, delivery thresholds, or stock availability at any time; final checkout figures on the retailer's website always apply.</p>
+      <p>&copy; 2026 UK Senior Pet Deals &middot; Built for UK Senior Dog &amp; Cat Owners.</p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var buttons = document.querySelectorAll('[data-filter-cat]');
+      var cards = document.querySelectorAll('.card');
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.getAttribute('data-filter-cat');
+          buttons.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          cards.forEach(function (card) {
+            var match = target === 'all' || card.getAttribute('data-cat') === target;
+            card.style.display = match ? 'flex' : 'none';
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
